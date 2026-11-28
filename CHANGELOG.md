@@ -2,6 +2,14 @@
 
 버전 규칙: 기능을 더하면 가운데 숫자, 버그만 고치면 마지막 숫자를 올립니다. 태그마다 GitHub Release가 만들어집니다.
 
+## v1.3.1 — 2026-11-29
+
+### 수정
+- Next.js 15.5.28 → 16.4.6: 15.x에는 수정판이 없는 보안 권고 2건(GHSA-mfr8-8qww-v76h, GHSA-vc7v-qv4w-wrv8, `use cache` 캐시 누출)과 Next에 묶인 PostCSS 권고(high) 해소 — `npm audit` 2건 → 0건
+- Next 16에서 `middleware` 파일 규칙이 폐기 예정이라 `src/middleware.server.ts` → `src/proxy.server.ts`(`proxy` 함수)로 이름 변경; 서버 모드 빌드에 `ƒ Proxy (Middleware)`로 잡히고 경고 없음
+- 확인: 언어 쿠키 없음 `/` → 307 `/en`, `ciss-locale=ko` → 307 `/ko/...`, typecheck·테스트 106/106·서버 빌드·정적 빌드(9,090개 파일) 통과
+- `tsconfig.json`: Next 16이 요구하는 `jsx: react-jsx`, `.next/dev/types` 포함
+
 ## v1.3.0 — 2026-11-08
 
 ### 변경
