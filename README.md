@@ -76,7 +76,7 @@ GitHub Pages는 게시 사이트를 1GB로 제한합니다. 그래서 이렇게 
 | Claim & Dispute | SQLite + 관리자 토큰 검수 | 내용이 채워진 GitHub 이슈로 접수. 열림=검토 대기, `accepted` 라벨로 닫힘=수용, 그 밖의 닫힘=반려. 목록은 GitHub API로 읽으므로 **공개 저장소**에서만 보입니다 |
 | 공개 API·배지 | `/api/*` | 빌드 시 생성한 `data/*.json`, `data/csv/*.csv`, `badge/*.svg` |
 
-로컬 확인: `CISS_STATIC=1 BASE_PATH=/CISS npm run build:static` 후 `out/`을 `/CISS` 경로로 서빙합니다. API 라우트는 `route.server.ts`, 미들웨어는 `middleware.server.ts`로 두어 서버 모드에서만 빌드됩니다.
+로컬 확인: `CISS_STATIC=1 BASE_PATH=/CISS npm run build:static` 후 `out/`을 `/CISS` 경로로 서빙합니다. API 라우트는 `route.server.ts`, 미들웨어(Next 16의 proxy)는 `proxy.server.ts`로 두어 서버 모드에서만 빌드됩니다.
 
 #### 서버 모드 (Docker)
 

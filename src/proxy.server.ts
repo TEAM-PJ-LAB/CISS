@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { DEFAULT_LOCALE, isLocale, LOCALE_COOKIE } from './i18n/config';
 
-export function middleware(req: NextRequest) {
+export function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   if (isLocale(pathname.split('/')[1])) return NextResponse.next();
   const cookie = req.cookies.get(LOCALE_COOKIE)?.value;
